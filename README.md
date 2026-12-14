@@ -1,128 +1,163 @@
-# 💰 Personal Finance Tracker
+# Fintrack — Personal Finance Tracker
 
-A full-stack personal finance web application with JWT authentication, transaction management, and interactive charts.
+A lightweight full-stack application for recording personal income and expenses, reviewing balances, and exploring recent cash flow.
 
-![Finance Tracker](https://img.shields.io/badge/React-18-blue) ![Node.js](https://img.shields.io/badge/Node.js-18-green) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14-blue) ![JWT](https://img.shields.io/badge/Auth-JWT-orange)
+> **Project status:** The frontend and backend source structure has been repaired and documented. A local end-to-end run with PostgreSQL is still required before describing this as production-ready.
 
-## ✨ Features
+## Features
 
-- 🔐 **JWT Authentication** — Register, login, protected routes
-- 💸 **Transaction Management** — Add, edit, delete income & expenses  
-- 🏷️ **Categories** — Food, Rent, Travel, Salary, Freelance, and more
-- 📊 **Bar Chart** — Monthly income vs expenses (last 6 months)
-- 🥧 **Pie Chart** — Spending breakdown by category
-- 💳 **Balance Cards** — Total income, expenses, and net balance at a glance
-- 🔍 **Filter** — View all, only income, or only expenses
+- Account registration and sign-in using password hashing and JWT authentication.
+- Create, read, update, and delete personal transactions.
+- Separate income and expense entries.
+- Transaction filtering by type.
+- Balance, total income, and total expense summaries.
+- Monthly income-versus-expense visualization.
+- Expense totals grouped by category.
+- User-scoped database queries.
+- Responsive React interface.
 
-## 🛠 Tech Stack
+## Technology
 
-| Layer    | Technology                        |
-|----------|-----------------------------------|
-| Frontend | React 18, Vite, Chart.js, Axios   |
-| Backend  | Node.js, Express                  |
-| Database | PostgreSQL                        |
-| Auth     | JWT, bcryptjs                     |
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, Vite, React Router |
+| API | Node.js, Express |
+| Database | PostgreSQL, node-postgres |
+| Authentication | JSON Web Tokens, bcryptjs |
+| Requests and UI feedback | Axios, react-hot-toast |
+| Charts | Custom lightweight CSS bar chart |
 
-## 🚀 Quick Start
+## Project structure
 
-### 1. Prerequisites
-- Node.js v18+
-- PostgreSQL v14+
-
-### 2. Database Setup
-```bash
-# Connect to PostgreSQL
-psql -U postgres
-
-# Create the database
-CREATE DATABASE finance_tracker;
-\q
-
-# Run the schema
-psql -U postgres -d finance_tracker -f backend/database.sql
-```
-
-### 3. Backend Setup
-```bash
-cd backend
-
-# Install dependencies
-npm install
-
-# Create .env file (copy from example and fill in your values)
-cp .env.example .env
-# Edit .env: set DB_PASSWORD to your PostgreSQL password
-
-# Start the server
-npm run dev
-# Server runs on http://localhost:5000
-```
-
-### 4. Frontend Setup
-```bash
-cd frontend
-
-# Install dependencies
-npm install
-
-# Start the app
-npm run dev
-# App opens at http://localhost:5173
-```
-
-## 📁 Project Structure
-
-```
-finance-tracker/
+```text
+.
 ├── backend/
 │   ├── src/
-│   │   ├── config/db.js          # PostgreSQL connection
-│   │   ├── middleware/auth.js    # JWT middleware
-│   │   ├── routes/auth.js        # Register & Login
-│   │   └── routes/transactions.js # CRUD + summary
-│   ├── database.sql              # Database schema
-│   ├── .env.example              # Environment template
+│   │   ├── config/db.js
+│   │   ├── middleware/auth.js
+│   │   ├── routes/auth.js
+│   │   ├── routes/transactions.js
+│   │   └── server.js
+│   ├── database.sql
+│   ├── .env.example
 │   └── package.json
-└── frontend/
-    ├── src/
-    │   ├── components/
-    │   │   ├── Dashboard.jsx     # Main page with charts
-    │   │   ├── Navbar.jsx
-    │   │   ├── TransactionForm.jsx
-    │   │   └── TransactionList.jsx
-    │   ├── pages/
-    │   │   ├── Login.jsx
-    │   │   └── Register.jsx
-    │   └── services/api.js       # All API calls
-    └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Dashboard.jsx
+│   │   │   └── Navbar.jsx
+│   │   ├── pages/
+│   │   │   ├── Login.jsx
+│   │   │   └── Register.jsx
+│   │   ├── services/api.js
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── .github/workflows/ci.yml
+└── README.md
 ```
 
-## 🔌 API Endpoints
+## Requirements
 
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| POST | /api/auth/register | No | Register user |
-| POST | /api/auth/login | No | Login user |
-| GET | /api/transactions | Yes | Get all transactions |
-| GET | /api/transactions/summary | Yes | Charts data |
-| POST | /api/transactions | Yes | Create transaction |
-| PUT | /api/transactions/:id | Yes | Update transaction |
-| DELETE | /api/transactions/:id | Yes | Delete transaction |
+- Node.js 20 or later
+- npm
+- PostgreSQL 14 or later
 
-## 🔒 Environment Variables
+## Local setup
 
-Create `backend/.env` from the example:
+### 1. Create the database
 
-```env
-PORT=5000
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=finance_tracker
-DB_USER=postgres
-DB_PASSWORD=your_password
-JWT_SECRET=your_long_random_secret
-JWT_EXPIRES_IN=7d
+Start PostgreSQL, then create the database:
+
+```sql
+CREATE DATABASE finance_tracker;
 ```
+
+Apply the schema:
+
+```bash
+cd backend
+psql -U postgres -d finance_tracker -f database.sql
+```
+
+Change the PostgreSQL username if your local setup uses a different account.
+
+### 2. Configure and start the API
+
+From the repository root:
+
+```bash
+cd backend
+cp .env.example .env
+```
+
+Edit `backend/.env` with your local PostgreSQL credentials and a long, unique JWT secret. Never commit this file.
+
+Install dependencies and start the API:
+
+```bash
+npm install
+npm run dev
+```
+
+The API listens on `http://localhost:5000` by default. Check its health endpoint at [http://localhost:5000/health](http://localhost:5000/health).
+
+### 3. Start the frontend
+
+Open a second terminal at the repository root:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173).
+
+The frontend currently targets the local API at `http://localhost:5000/api`.
+
+## API overview
+
+| Method | Endpoint | Authentication | Purpose |
+|---|---|---|---|
+| GET | `/health` | No | API health check |
+| POST | `/api/auth/register` | No | Create an account |
+| POST | `/api/auth/login` | No | Sign in |
+| GET | `/api/transactions` | Bearer token | List the signed-in user's transactions |
+| GET | `/api/transactions/summary` | Bearer token | Retrieve totals and monthly/category summaries |
+| POST | `/api/transactions` | Bearer token | Create a transaction |
+| PUT | `/api/transactions/:id` | Bearer token | Update an owned transaction |
+| DELETE | `/api/transactions/:id` | Bearer token | Delete an owned transaction |
+
+## Validation and security notes
+
+- Passwords are hashed with bcryptjs before storage.
+- Protected API routes require a valid bearer token.
+- SQL statements use parameterized values.
+- Transaction reads and mutations are scoped to the authenticated user.
+- Environment secrets are kept outside source control.
+
+This is a portfolio/learning application, not a financial institution or production accounting system. Before deployment, add rate limiting, stronger input validation, security headers, HTTPS, robust migrations, automated API integration tests, backup procedures, and a production-grade secret-management strategy.
+
+## Currency and data
+
+The dashboard currently formats amounts as USD. The application does not currently provide multi-currency conversion. Users should enter amounts consistently in the same currency.
+
+## Checks
+
+The GitHub Actions workflow performs a frontend production build and JavaScript syntax checks for the backend. These automated checks do not replace a full local integration test with PostgreSQL.
+
+## Roadmap
+
+- Add automated API tests for authentication and transaction ownership.
+- Add database migrations and seed data for development.
+- Add configurable currency and date preferences.
+- Add screenshot-based documentation after a verified local run.
+- Add production deployment instructions only after deployment is tested.
 
 ---
-Built with ❤️ — Part of a full-stack portfolio series
+
+Maintained by [Djelti Ilyes](https://github.com/User0Dmj).
